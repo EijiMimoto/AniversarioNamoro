@@ -1,1 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bruno+Maria</title>
+  <meta name="theme-color" content="#f7ece6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,300;1,9..144,400&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
+  <!-- 1. APRESENTAÇÃO -->
+  <!-- Textos aqui e em js/script.js (CONFIG) são provisórios: troque pelos seus. -->
+  <header class="hero" id="inicio">
+    <!-- Varal de Polaroids (decorativo, gerado pelo js/script.js com as mesmas fotos do mural) -->
+    <div class="varal" id="varal" aria-hidden="true">
+      <svg class="varal__fio" id="varal-fio" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="hero__inner">
+      <p class="hero__kicker" id="subtitulo">Nossas fotinhas mais mídias</p>
+      <h1 class="hero__title" id="titulo">2 Zé Ruelas</h1>
+      <a class="btn" href="#contador">Timer</a>
+      <a class="link" href="#mural">Album</a>
+    </div>
+    <svg class="hero__flourish" viewBox="0 0 200 40" aria-hidden="true">
+      <path d="M2 20 C 40 2, 70 38, 100 20 S 160 2, 198 20" fill="none" stroke="currentColor" stroke-width="1"/>
+      <path d="M100 20 c-6-9-18-4-14 4 c3 6 14 8 14 14 c0-6 11-8 14-14 c4-8-8-13-14-4z" fill="currentColor" transform="translate(0,-8) scale(.55) translate(82,2)"/>
+    </svg>
+  </header>
+
+  <main>
+    <!-- 2. CONTADOR -->
+    <section class="contador" id="contador" aria-labelledby="contador-titulo">
+      <h2 id="contador-titulo">Fazendo Zé Ruelices há</h2>
+      <div class="contador__grid" role="timer" aria-live="off">
+        <div class="unidade"><span class="num" id="c-anos">0</span><span class="rot">anos</span></div>
+        <div class="unidade"><span class="num" id="c-meses">0</span><span class="rot">meses</span></div>
+        <div class="unidade"><span class="num" id="c-dias">0</span><span class="rot">dias</span></div>
+        <div class="unidade"><span class="num" id="c-horas">0</span><span class="rot">horas</span></div>
+        <div class="unidade"><span class="num" id="c-minutos">0</span><span class="rot">minutos</span></div>
+        <div class="unidade"><span class="num" id="c-segundos">0</span><span class="rot">segundos</span></div>
+      </div>
+      <p class="contador__desde" id="desde"></p>
+      <p class="sr-only" id="contador-sr" aria-live="polite"></p>
+    </section>
+
+    <!-- 3. MURAL (as fotos são geradas pelo js/script.js) -->
+    <section class="mural" id="mural" aria-labelledby="mural-titulo">
+      <h2 id="mural-titulo">Alguns momentos</h2>
+      <div class="mural__board" id="mural-board"></div>
+    </section>
+
+    <!-- 4. MENSAGEM FINAL -->
+    <section class="final" aria-labelledby="final-titulo">
+      <h2 id="final-titulo" class="sr-only">Mensagem final</h2>
+      <p class="final__texto" id="mensagem-final"></p>
+    </section>
+  </main>
+
+  <footer class="rodape"><p id="assinatura"></p></footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <button class="lb-btn lb-fechar" id="lb-fechar" aria-label="Fechar">&times;</button>
+    <button class="lb-btn lb-ant" id="lb-ant" aria-label="Foto anterior">&#8249;</button>
+    <figure class="lb-fig">
+      <img id="lb-img" alt="">
+      <figcaption id="lb-legenda"></figcaption>
+    </figure>
+    <button class="lb-btn lb-prox" id="lb-prox" aria-label="Próxima foto">&#8250;</button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
